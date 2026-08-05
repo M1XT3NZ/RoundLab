@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoundLab.Desktop.ViewModels"
+             x:Class="RoundLab.Desktop.Views.LibraryView"
+             x:DataType="vm:LibraryViewModel">
+
+    <DockPanel Margin="12">
+        <Border DockPanel.Dock="Top"
+                Classes="panel"
+                Padding="10,8"
+                Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,160,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+                <TextBox PlaceholderText="Search matches…"
+                         Text="{Binding SearchQuery}" />
+                <TextBox Grid.Column="1"
+                         PlaceholderText="Map filter"
+                         Text="{Binding MapFilter}" />
+                <Button Grid.Column="2" Content="Refresh" Command="{Binding RefreshCommand}" />
+                <Button Grid.Column="3" Content="Import…" Command="{Binding ImportCommand}" />
+                <Button Grid.Column="4" Content="Import package…" Command="{Binding ImportPackageCommand}" />
+                <Button Grid.Column="5" Content="Cancel"
+                        Command="{Binding CancelImportCommand}"
+                        IsVisible="{Binding IsImporting}" />
+                <Button Grid.Column="6" Content="Remove"
+                        Command="{Binding RemoveMatchCommand}"
+                        Foreground="{StaticResource DangerBrush}" />
+            </Grid>
+        </Border>
+
+        <TextBlock DockPanel.Dock="Bottom"
+                   Text="{Binding StatusMessage}"
+                   Classes="muted"
+                   Margin="0,8,0,0"
+                   FontSize="12" />
+
+        <Border Classes="panel">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      ColumnDefinitions="36,120,70,90,140,*,50,100,70"
+                      Margin="10,6"
+                      Opacity="0.7">
+                    <TextBlock Grid.Column="1" Text="Map" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="2" Text="Score" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="3" Text="Duration" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="4" Text="Date" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="5" Text="Players / File" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="6" Text="Type" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="7" Text="Status" FontWeight="SemiBold" />
+                </Grid>
+                <Rectangle DockPanel.Dock="Top" Height="1" Fill="{StaticResource BorderBrush}" />
+
+                <ListBox ItemsSource="{Binding Matches}"
+                         SelectedItem="{Binding SelectedMatch}"
+                         BorderThickness="0"
+                         DoubleTapped="OnMatchDoubleTapped">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MatchListItemViewModel">
+                            <Grid ColumnDefinitions="36,120,70,90,140,*,50,100,70"
+                                  Margin="2,4"
+                                  ToolTip.Tip="{Binding ErrorMessage}">
+                                <Image Width="28" Height="28"
+                                       Source="{Binding MapIcon}"
+                                       Stretch="Uniform"
+                                       VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding MapName}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding ScoreText}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="3" Text="{Binding DurationText}" Classes="muted" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="4" Text="{Binding DateText}" Classes="muted" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="5" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding PlayersText}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding DemoFileName}" Classes="muted" FontSize="11"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="6"
+                                           Text="{Binding RecordingKindText}"
+                                           Classes="muted"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="7" Text="{Binding StatusText}" VerticalAlignment="Center" />
+                                <Button Grid.Column="8"
+                                        Content="Open"
+                                        Command="{Binding $parent[UserControl].((vm:LibraryViewModel)DataContext).OpenMatchItemCommand}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding CanOpen}"
+                                        Padding="6,2"
+                                        FontSize="12"
+                                        VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

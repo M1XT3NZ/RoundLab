@@ -1,0 +1,29 @@
+{
+  "Id": "de_train",
+  "DisplayName": "Train",
+  "ImageFileName": "de_train.png",
+  "IconFileName": "de_train.png",
+  "OriginX": -2308.0,
+  "OriginY": 2078.0,
+  "Scale": 4.082077,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [
+    {
+      "Name": "default",
+      "MinZ": -495,
+      "MaxZ": 10000,
+      "ImageFileName": "de_train.png"
+    },
+    {
+      "Name": "lower",
+      "MinZ": -10000,
+      "MaxZ": -495,
+      "ImageFileName": "de_train_lower.png"
+    }
+  ],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

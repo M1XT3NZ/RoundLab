@@ -1,0 +1,16 @@
+{
+  "Id": "de_dust2",
+  "DisplayName": "Dust II",
+  "ImageFileName": "de_dust2.png",
+  "IconFileName": "de_dust2.png",
+  "OriginX": -2476.0,
+  "OriginY": 3239.0,
+  "Scale": 4.4,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

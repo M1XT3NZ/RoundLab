@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoundLab.Desktop.ViewModels"
+             x:Class="RoundLab.Desktop.Views.CalibrationView"
+             x:DataType="vm:CalibrationViewModel">
+
+    <ScrollViewer Padding="16">
+        <StackPanel MaxWidth="820" Spacing="12">
+            <TextBlock Text="Map calibration" FontSize="18" FontWeight="SemiBold"
+                       Foreground="{StaticResource AccentBrush}" />
+            <TextBlock Classes="muted" TextWrapping="Wrap"
+                       Text="Associate known world coordinates with pixels on an imported map image. Valve radar images are not redistributed — import your own legally obtained assets. At least two points are required to compute origin and scale." />
+
+            <Border Classes="panel" Padding="12">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Map" Classes="section" />
+                    <ComboBox ItemsSource="{Binding AvailableMaps}"
+                              SelectedItem="{Binding SelectedMapId}"
+                              Width="280" />
+
+                    <TextBlock Text="Map image" Classes="muted" FontSize="12" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBox Text="{Binding ImagePath}" />
+                        <Button Grid.Column="1" Content="Browse…" Command="{Binding BrowseImageCommand}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                        <StackPanel>
+                            <TextBlock Text="Origin X" Classes="muted" FontSize="12" />
+                            <NumericUpDown Value="{Binding OriginX}" FormatString="0.0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Origin Y" Classes="muted" FontSize="12" />
+                            <NumericUpDown Value="{Binding OriginY}" FormatString="0.0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Scale" Classes="muted" FontSize="12" />
+                            <NumericUpDown Value="{Binding Scale}" Increment="0.01" FormatString="0.000" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="panel" Padding="12">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Calibration points" Classes="section" />
+
+                    <Grid ColumnDefinitions="120,*,*,*,*,*" ColumnSpacing="6">
+                        <TextBox PlaceholderText="Label" Text="{Binding NewLabel}" />
+                        <NumericUpDown Grid.Column="1" PlaceholderText="World X" Value="{Binding NewWorldX}" FormatString="0.0" />
+                        <NumericUpDown Grid.Column="2" PlaceholderText="World Y" Value="{Binding NewWorldY}" FormatString="0.0" />
+                        <NumericUpDown Grid.Column="3" PlaceholderText="World Z" Value="{Binding NewWorldZ}" FormatString="0.0" />
+                        <NumericUpDown Grid.Column="4" PlaceholderText="Map X" Value="{Binding NewMapX}" FormatString="0.0" />
+                        <NumericUpDown Grid.Column="5" PlaceholderText="Map Y" Value="{Binding NewMapY}" FormatString="0.0" />
+                    </Grid>
+                    <Button Content="Add point" Command="{Binding AddPointCommand}" HorizontalAlignment="Left" />
+
+                    <ItemsControl ItemsSource="{Binding Points}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CalibrationPointRow">
+                                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,6">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <TextBlock VerticalAlignment="Center">
+                                            <Run Text="{Binding Label}" />
+                                            <Run Text="  world(" />
+                                            <Run Text="{Binding WorldX, StringFormat={}{0:F0}}" />
+                                            <Run Text=", " />
+                                            <Run Text="{Binding WorldY, StringFormat={}{0:F0}}" />
+                                            <Run Text=") → map(" />
+                                            <Run Text="{Binding MapX, StringFormat={}{0:F0}}" />
+                                            <Run Text=", " />
+                                            <Run Text="{Binding MapY, StringFormat={}{0:F0}}" />
+                                            <Run Text=")" />
+                                        </TextBlock>
+                                        <Button Grid.Column="1"
+                                                Content="Remove"
+                                                Command="{Binding $parent[UserControl].((vm:CalibrationViewModel)DataContext).RemoveSelectedPointCommand}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Compute from points" Command="{Binding ComputeCommand}" />
+                <Button Content="Save definition" Command="{Binding SaveCommand}" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding StatusMessage}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,16 @@
+{
+  "Id": "de_ancient",
+  "DisplayName": "Ancient",
+  "ImageFileName": "de_ancient.png",
+  "IconFileName": "de_ancient.png",
+  "OriginX": -2953.0,
+  "OriginY": 2164.0,
+  "Scale": 5.0,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

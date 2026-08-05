@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>RoundLab.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+    <PackageReference Include="SharpZipLib" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RoundLab.Domain\RoundLab.Domain.csproj" />
+    <ProjectReference Include="..\RoundLab.Application\RoundLab.Application.csproj" />
+    <ProjectReference Include="..\RoundLab.Infrastructure\RoundLab.Infrastructure.csproj" />
+    <ProjectReference Include="..\RoundLab.DemoParser\RoundLab.DemoParser.csproj" />
+    <ProjectReference Include="..\RoundLab.Desktop\RoundLab.Desktop.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="TestData\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

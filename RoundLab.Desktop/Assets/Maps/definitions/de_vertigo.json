@@ -1,0 +1,29 @@
+{
+  "Id": "de_vertigo",
+  "DisplayName": "Vertigo",
+  "ImageFileName": "de_vertigo.png",
+  "IconFileName": "de_vertigo.png",
+  "OriginX": -3168.0,
+  "OriginY": 1762.0,
+  "Scale": 4.0,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [
+    {
+      "Name": "default",
+      "MinZ": -495,
+      "MaxZ": 10000,
+      "ImageFileName": "de_vertigo.png"
+    },
+    {
+      "Name": "lower",
+      "MinZ": -10000,
+      "MaxZ": -495,
+      "ImageFileName": "de_vertigo_lower.png"
+    }
+  ],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

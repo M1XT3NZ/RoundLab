@@ -1,0 +1,16 @@
+{
+  "Id": "cs_office",
+  "DisplayName": "Office",
+  "ImageFileName": "cs_office.png",
+  "IconFileName": "cs_office.png",
+  "OriginX": -1838.0,
+  "OriginY": 1858.0,
+  "Scale": 4.1,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

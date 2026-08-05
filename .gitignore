@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.dem
+*.log
+.DS_Store
+TestResults/
+**/TestData/sample.dem
+**/appsettings.*.local.json

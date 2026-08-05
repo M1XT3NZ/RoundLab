@@ -1,0 +1,409 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoundLab.Desktop.ViewModels"
+             xmlns:ctrl="using:RoundLab.Desktop.Controls"
+             xmlns:pov="using:RoundLab.Desktop.Controls.Pov"
+             xmlns:models="using:RoundLab.Domain.Models"
+             xmlns:enums="using:RoundLab.Domain.Enums"
+             x:Class="RoundLab.Desktop.Views.MatchViewerView"
+             x:DataType="vm:MatchViewerViewModel"
+             Focusable="True"
+             KeyDown="OnKeyDown">
+
+    <DockPanel>
+        <!-- Top scoreboard -->
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="12,8">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom"
+                            Orientation="Horizontal"
+                            Spacing="18"
+                            Margin="0,8,0,0">
+                    <TextBlock Text="{Binding CtEconomyText}"
+                               Foreground="{StaticResource CtBrush}"
+                               FontSize="11"
+                               FontFamily="Consolas,Menlo,monospace" />
+                    <TextBlock Text="{Binding TEconomyText}"
+                               Foreground="{StaticResource TBrush}"
+                               FontSize="11"
+                               FontFamily="Consolas,Menlo,monospace" />
+                    <TextBlock Text="{Binding EconomySummaryText}"
+                               Classes="muted"
+                               FontSize="11"
+                               FontFamily="Consolas,Menlo,monospace" />
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,Auto,*">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CtName}"
+                                   Foreground="{StaticResource CtBrush}"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding ScoreText}" FontSize="20" FontWeight="Bold" />
+                        <TextBlock Text="{Binding TName}"
+                                   Foreground="{StaticResource TBrush}"
+                                   FontWeight="SemiBold" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding MapName}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding RoundLabel}" Classes="muted" />
+                        <TextBlock Text="{Binding TimeText}" FontFamily="Consolas,Menlo,monospace" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="6">
+                        <Button Content="Export…" Command="{Binding ExportRoundCommand}" />
+                        <Button Content="Snapshot" Command="{Binding SnapshotMapCommand}" />
+                        <Button Content="Fit" Command="{Binding FitMapCommand}" ToolTip.Tip="F" />
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <!-- Bottom timeline + playback -->
+        <Border DockPanel.Dock="Bottom"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="10,6">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom"
+                            Orientation="Horizontal"
+                            Spacing="6"
+                            Margin="0,6,0,0">
+                    <Button Content="⏮" Command="{Binding PrevEventCommand}" ToolTip.Tip="Shift+Left" Width="36" />
+                    <Button Content="⏪" Command="{Binding SeekBackCommand}" ToolTip.Tip="Left" Width="36" />
+                    <Button Content="{Binding PlayPauseLabel}"
+                            Command="{Binding TogglePlayPauseCommand}"
+                            ToolTip.Tip="Space"
+                            Width="56" />
+                    <Button Content="⏩" Command="{Binding SeekForwardCommand}" ToolTip.Tip="Right" Width="36" />
+                    <Button Content="⏭" Command="{Binding NextEventCommand}" ToolTip.Tip="Shift+Right" Width="36" />
+
+                    <TextBlock Text="Speed" Classes="muted" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    <ComboBox Width="72"
+                              SelectedItem="{Binding Speed}"
+                              ItemsSource="{Binding AvailableSpeeds}" />
+
+                    <CheckBox Content="Pause on events"
+                              IsChecked="{Binding PauseOnImportantEvents}"
+                              Margin="12,0,0,0"
+                              VerticalAlignment="Center" />
+                    <CheckBox Content="Trails"
+                              IsChecked="{Binding ShowTrails}"
+                              VerticalAlignment="Center" />
+                    <CheckBox Content="Utility"
+                              IsChecked="{Binding ShowUtility}"
+                              VerticalAlignment="Center" />
+                    <CheckBox Content="Shots"
+                              IsChecked="{Binding ShowShots}"
+                              VerticalAlignment="Center" />
+                    <CheckBox Content="View"
+                              IsChecked="{Binding ShowViewCones}"
+                              VerticalAlignment="Center" />
+                    <CheckBox Content="POV"
+                              IsChecked="{Binding ShowPov}"
+                              VerticalAlignment="Center" />
+
+                    <TextBlock Text="{Binding RecordingKindText}"
+                               Classes="muted"
+                               VerticalAlignment="Center"
+                               Margin="8,0,0,0" />
+
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Classes="muted"
+                               VerticalAlignment="Center"
+                               Margin="16,0,0,0"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <ctrl:TimelineControl x:Name="Timeline"
+                                      Height="36"
+                                      Markers="{Binding TimelineMarkers}"
+                                      Progress="{Binding Progress}" />
+            </DockPanel>
+        </Border>
+
+        <!-- Left: rounds -->
+        <Border DockPanel.Dock="Left"
+                Width="160"
+                Classes="panel"
+                Margin="0"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Rounds"
+                           Classes="section"
+                           Margin="8,8,8,4" />
+                <ListBox ItemsSource="{Binding Rounds}"
+                         SelectedItem="{Binding SelectedRound}"
+                         BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RoundListItemViewModel">
+                            <StackPanel Spacing="1">
+                                <TextBlock Text="{Binding Summary}" FontSize="12" />
+                                <TextBlock Text="{Binding EquipText}" Classes="muted" FontSize="10" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Right: details -->
+        <Border DockPanel.Dock="Right"
+                Width="320"
+                Classes="panel"
+                BorderThickness="1,0,0,0">
+            <ScrollViewer Padding="8">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Players / economy" Classes="section" />
+                    <Grid ColumnDefinitions="28,*,52,52,48" Margin="4,0,4,0">
+                        <TextBlock Text="" FontSize="9" Classes="muted" />
+                        <TextBlock Grid.Column="1" Text="NAME" FontSize="9" Classes="muted" />
+                        <TextBlock Grid.Column="2" Text="CASH" FontSize="9" Classes="muted" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="3" Text="EQUIP" FontSize="9" Classes="muted" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="4" Text="UTIL" FontSize="9" Classes="muted" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ListBox ItemsSource="{Binding Players}"
+                             SelectedItem="{Binding SelectedPlayer}"
+                             MaxHeight="240"
+                             BorderThickness="1"
+                             BorderBrush="{StaticResource BorderBrush}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlayerListItemViewModel">
+                                <Grid ColumnDefinitions="28,*,52,52,48">
+                                    <TextBlock Text="{Binding TeamLabel}"
+                                               FontWeight="SemiBold"
+                                               FontSize="11"
+                                               VerticalAlignment="Center">
+                                        <TextBlock.Styles>
+                                            <Style Selector="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                            </Style>
+                                        </TextBlock.Styles>
+                                    </TextBlock>
+                                    <StackPanel Grid.Column="1" Spacing="0">
+                                        <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding EquipmentText}"
+                                                   Classes="muted"
+                                                   FontSize="9"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding MoneyText}"
+                                               FontSize="10"
+                                               FontFamily="Consolas,Menlo,monospace"
+                                               HorizontalAlignment="Right"
+                                               VerticalAlignment="Center"
+                                               Classes="muted" />
+                                    <TextBlock Grid.Column="3"
+                                               Text="{Binding EquipText}"
+                                               FontSize="10"
+                                               FontFamily="Consolas,Menlo,monospace"
+                                               HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="4"
+                                                Orientation="Horizontal"
+                                                HorizontalAlignment="Right"
+                                                Spacing="4"
+                                                VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding UtilityText}"
+                                                   FontSize="10"
+                                                   FontFamily="Consolas,Menlo,monospace"
+                                                   Classes="muted" />
+                                        <TextBlock Text="{Binding Health}"
+                                                   FontSize="10"
+                                                   Classes="muted"
+                                                   IsVisible="{Binding IsAlive}" />
+                                        <TextBlock Text="X"
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource DangerBrush}"
+                                                   IsVisible="{Binding !IsAlive}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="Filters" Classes="section" />
+                    <WrapPanel>
+                        <CheckBox Content="Kills" IsChecked="{Binding FilterKills}" Margin="0,0,8,4" />
+                        <CheckBox Content="Utility" IsChecked="{Binding FilterUtility}" Margin="0,0,8,4" />
+                        <CheckBox Content="Bomb" IsChecked="{Binding FilterBomb}" Margin="0,0,8,4" />
+                        <CheckBox Content="Damage" IsChecked="{Binding FilterDamage}" Margin="0,0,8,4" />
+                        <CheckBox Content="Shots" IsChecked="{Binding FilterShots}" Margin="0,0,8,4" />
+                        <CheckBox Content="Alive only" IsChecked="{Binding AliveOnly}" Margin="0,0,8,4" />
+                    </WrapPanel>
+
+                    <TextBlock Text="Events" Classes="section" />
+                    <ListBox ItemsSource="{Binding VisibleEvents}"
+                             SelectedItem="{Binding SelectedEvent}"
+                             MaxHeight="140"
+                             BorderThickness="1"
+                             BorderBrush="{StaticResource BorderBrush}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:DemoEvent">
+                                <TextBlock FontSize="11"
+                                           Text="{Binding Type}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="{Binding EventDetailText}"
+                               Classes="muted"
+                               FontSize="11"
+                               TextWrapping="Wrap" />
+
+                    <TextBlock Text="Annotations" Classes="section" />
+                    <ListBox ItemsSource="{Binding Annotations}"
+                             SelectedItem="{Binding SelectedAnnotation}"
+                             MaxHeight="100"
+                             BorderThickness="1"
+                             BorderBrush="{StaticResource BorderBrush}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Annotation">
+                                <TextBlock FontSize="11" Text="{Binding Title}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBox PlaceholderText="Title"
+                             Text="{Binding AnnotationTitle}" />
+                    <TextBox PlaceholderText="Description"
+                             Text="{Binding AnnotationDescription}"
+                             AcceptsReturn="True"
+                             Height="48"
+                             TextWrapping="Wrap" />
+                    <ComboBox ItemsSource="{Binding AnnotationCategories}"
+                              SelectedItem="{Binding AnnotationCategory}" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Content="Add note" Command="{Binding AddAnnotationCommand}" />
+                        <Button Content="Delete"
+                                Command="{Binding DeleteAnnotationCommand}"
+                                Foreground="{StaticResource DangerBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Centre: tactical map + killfeed + POV -->
+        <Border Background="{StaticResource BgBrush}" Padding="2">
+            <Grid RowDefinitions="*,Auto">
+                <Grid>
+                    <ctrl:TacticalMapControl x:Name="Map"
+                                             MapDefinition="{Binding MapDefinition}"
+                                             MapImage="{Binding MapImage}"
+                                             Players="{Binding MapPlayers}"
+                                             Events="{Binding MapEvents}"
+                                             Annotations="{Binding Annotations}"
+                                             TrailSource="{Binding TrailSource}"
+                                             Transformer="{Binding Transformer}"
+                                             SelectedPlayerId="{Binding SelectedPlayerId}"
+                                             ShowTrails="{Binding ShowTrails}"
+                                             ShowUtility="{Binding ShowUtility}"
+                                             ShowShots="{Binding ShowShots}"
+                                             ShowViewCones="{Binding ShowViewCones}"
+                                             TrailSamples="{Binding TrailSamples}"
+                                             BombPosition="{Binding BombPosition}"
+                                             BombCarrierPlayerId="{Binding BombCarrierPlayerId}"
+                                             CurrentTick="{Binding CurrentTick}"
+                                             TickRate="{Binding MatchTickRate}" />
+
+                    <Border HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="10"
+                            Background="#CC0B0B0C"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            Padding="8,6"
+                            IsVisible="{Binding HasKillfeed}"
+                            MinWidth="220"
+                            MaxWidth="340">
+                        <ItemsControl ItemsSource="{Binding KillfeedEntries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:KillfeedItemViewModel">
+                                    <Grid ColumnDefinitions="*,Auto,*"
+                                          Margin="0,2"
+                                          Opacity="{Binding Opacity}">
+                                        <Panel HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding AttackerName}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource CtBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{Binding AttackerIsCt}" />
+                                            <TextBlock Text="{Binding AttackerName}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{Binding AttackerIsT}" />
+                                            <TextBlock Text="{Binding AttackerName}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Classes="muted"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{Binding AttackerIsUnknown}" />
+                                        </Panel>
+                                        <StackPanel Grid.Column="1"
+                                                    Orientation="Horizontal"
+                                                    Spacing="4"
+                                                    Margin="8,0"
+                                                    VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding WeaponLabel}"
+                                                       FontSize="10"
+                                                       Classes="muted" />
+                                            <TextBlock Text="{Binding BadgeText}"
+                                                       FontSize="9"
+                                                       Foreground="{StaticResource DangerBrush}" />
+                                        </StackPanel>
+                                        <Panel Grid.Column="2">
+                                            <TextBlock Text="{Binding VictimName}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource CtBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{Binding VictimIsCt}" />
+                                            <TextBlock Text="{Binding VictimName}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{Binding VictimIsT}" />
+                                            <TextBlock Text="{Binding VictimName}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Classes="muted"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{Binding VictimIsUnknown}" />
+                                        </Panel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="1"
+                        Height="280"
+                        Margin="0,2,0,0"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        IsVisible="{Binding ShowPov}">
+                    <pov:PovPanel CameraPlayer="{Binding PovCameraPlayer}"
+                                  Players="{Binding PovScenePlayers}"
+                                  BombPosition="{Binding BombPosition}"
+                                  MapDefinition="{Binding MapDefinition}"
+                                  MapImage="{Binding MapImage}"
+                                  Title="{Binding PovTitle}"
+                                  Subtitle="{Binding PovSubtitle}" />
+                </Border>
+            </Grid>
+        </Border>
+    </DockPanel>
+</UserControl>

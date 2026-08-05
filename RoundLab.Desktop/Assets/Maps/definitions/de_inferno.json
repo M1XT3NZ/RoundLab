@@ -1,0 +1,16 @@
+{
+  "Id": "de_inferno",
+  "DisplayName": "Inferno",
+  "ImageFileName": "de_inferno.png",
+  "IconFileName": "de_inferno.png",
+  "OriginX": -2087.0,
+  "OriginY": 3870.0,
+  "Scale": 4.9,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

@@ -1,0 +1,16 @@
+{
+  "Id": "de_mirage",
+  "DisplayName": "Mirage",
+  "ImageFileName": "de_mirage.png",
+  "IconFileName": "de_mirage.png",
+  "OriginX": -3230.0,
+  "OriginY": 1713.0,
+  "Scale": 5.0,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:RoundLab.Desktop.ViewModels"
+        x:Class="RoundLab.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="RoundLab"
+        Width="1400" Height="900"
+        MinWidth="1000" MinHeight="640"
+        Background="{StaticResource BgBrush}"
+        DragDrop.AllowDrop="True">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="10,6">
+            <Grid ColumnDefinitions="Auto,*">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="RoundLab"
+                               FontWeight="Bold"
+                               FontSize="15"
+                               VerticalAlignment="Center"
+                               Margin="0,0,14,0"
+                               Foreground="{StaticResource AccentBrush}" />
+                    <Button Content="Library"
+                            Command="{Binding ShowLibraryCommand}"
+                            Classes.accent="{Binding IsLibraryActive}" />
+                    <Button Content="Match"
+                            Command="{Binding ShowMatchCommand}"
+                            Classes.accent="{Binding IsMatchActive}" />
+                    <Button Content="Settings"
+                            Command="{Binding ShowSettingsCommand}"
+                            Classes.accent="{Binding IsSettingsActive}" />
+                    <Button Content="Calibration"
+                            Command="{Binding ShowCalibrationCommand}"
+                            Classes.accent="{Binding IsCalibrationActive}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="10,6"
+                MinHeight="32">
+            <Grid ColumnDefinitions="*,180" ColumnSpacing="12">
+                <TextBlock Text="{Binding StatusText}"
+                           VerticalAlignment="Center"
+                           Classes="muted"
+                           FontSize="12"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip.Tip="{Binding StatusText}" />
+                <ProgressBar Grid.Column="1"
+                             Minimum="0" Maximum="1"
+                             Value="{Binding ImportProgress}"
+                             IsVisible="{Binding IsImporting}"
+                             VerticalAlignment="Center"
+                             Height="8" />
+            </Grid>
+        </Border>
+
+        <ContentControl Content="{Binding CurrentPage}"
+                        Margin="0"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+    </DockPanel>
+</Window>

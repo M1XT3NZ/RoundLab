@@ -1,0 +1,16 @@
+{
+  "Id": "de_anubis",
+  "DisplayName": "Anubis",
+  "ImageFileName": "de_anubis.png",
+  "IconFileName": "de_anubis.png",
+  "OriginX": -2796.0,
+  "OriginY": 3328.0,
+  "Scale": 5.22,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

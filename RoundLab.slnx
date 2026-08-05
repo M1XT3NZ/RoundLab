@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="RoundLab.Application/RoundLab.Application.csproj" />
+  <Project Path="RoundLab.DemoParser/RoundLab.DemoParser.csproj" />
+  <Project Path="RoundLab.Desktop/RoundLab.Desktop.csproj" />
+  <Project Path="RoundLab.Domain/RoundLab.Domain.csproj" />
+  <Project Path="RoundLab.Infrastructure/RoundLab.Infrastructure.csproj" />
+  <Project Path="RoundLab.Tests/RoundLab.Tests.csproj" />
+</Solution>

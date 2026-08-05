@@ -1,0 +1,16 @@
+{
+  "Id": "cs_italy",
+  "DisplayName": "Italy",
+  "ImageFileName": "cs_italy.png",
+  "IconFileName": "cs_italy.png",
+  "OriginX": -2647.0,
+  "OriginY": 2592.0,
+  "Scale": 4.6,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}

@@ -1,0 +1,16 @@
+{
+  "Id": "de_overpass",
+  "DisplayName": "Overpass",
+  "ImageFileName": "de_overpass.png",
+  "IconFileName": "de_overpass.png",
+  "OriginX": -4831.0,
+  "OriginY": 1781.0,
+  "Scale": 5.2,
+  "RotationDegrees": 0,
+  "ImageWidth": 1024,
+  "ImageHeight": 1024,
+  "Floors": [],
+  "Regions": [],
+  "CalibrationPoints": [],
+  "AssetSource": "https://github.com/MurkyYT/cs2-map-icons"
+}
