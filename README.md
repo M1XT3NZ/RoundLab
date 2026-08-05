@@ -106,23 +106,6 @@ dotnet test
 Most tests run with included fixtures. The parser integration test only runs
 when `sample.dem` is present.
 
-## Releases
-
-Releases are built by GitHub Actions. Push a semantic-version tag to run the
-tests, build the desktop app for each supported platform, and create a GitHub
-release with generated notes and checksums:
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-The release contains archives for Windows x64, Linux x64, macOS Intel, and
-macOS Apple Silicon. These are framework-dependent builds, so the
-[.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) must be
-installed. Keeping the runtime out of the archives makes the downloads much
-smaller.
-
 ## Repository layout
 
 ```text
