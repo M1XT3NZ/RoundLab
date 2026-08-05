@@ -118,8 +118,10 @@ git push origin v0.1.0
 ```
 
 The release contains archives for Windows x64, Linux x64, macOS Intel, and
-macOS Apple Silicon. Each archive is self-contained, so users do not need to
-install the .NET runtime.
+macOS Apple Silicon. These are framework-dependent builds, so the
+[.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) must be
+installed. Keeping the runtime out of the archives makes the downloads much
+smaller.
 
 ## Repository layout
 

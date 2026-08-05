@@ -80,7 +80,7 @@ jobs:
           dotnet publish RoundLab.Desktop/RoundLab.Desktop.csproj `
             --configuration Release `
             --runtime "${{ matrix.rid }}" `
-            --self-contained true `
+            --self-contained false `
             --output "artifacts/publish/${{ matrix.rid }}" `
             -p:Version="$env:RELEASE_VERSION" `
             -p:DebugType=None `
