@@ -290,8 +290,9 @@ public sealed class PovViewControl : Control
 
         var size = Math.Clamp(Math.Min(bounds.Width, bounds.Height) * 0.32, 88, 140);
         var margin = 10.0;
+        // Top-right so it doesn't sit on the HUD / feel like window chrome.
         var cx = bounds.Width - margin - size / 2;
-        var cy = bounds.Height - 52 - size / 2; // above HUD
+        var cy = 28 + margin + size / 2;
         var inset = new Rect(cx - size / 2, cy - size / 2, size, size);
 
         context.FillRectangle(new SolidColorBrush(Color.FromArgb(210, 10, 10, 12)), inset);

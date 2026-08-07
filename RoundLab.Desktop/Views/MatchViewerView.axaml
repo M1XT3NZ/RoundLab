@@ -65,70 +65,6 @@
             </DockPanel>
         </Border>
 
-        <!-- Bottom timeline + playback -->
-        <Border DockPanel.Dock="Bottom"
-                Background="{StaticResource PanelBrush}"
-                BorderBrush="{StaticResource BorderBrush}"
-                BorderThickness="0,1,0,0"
-                Padding="10,6">
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Bottom"
-                            Orientation="Horizontal"
-                            Spacing="6"
-                            Margin="0,6,0,0">
-                    <Button Content="⏮" Command="{Binding PrevEventCommand}" ToolTip.Tip="Shift+Left" Width="36" />
-                    <Button Content="⏪" Command="{Binding SeekBackCommand}" ToolTip.Tip="Left" Width="36" />
-                    <Button Content="{Binding PlayPauseLabel}"
-                            Command="{Binding TogglePlayPauseCommand}"
-                            ToolTip.Tip="Space"
-                            Width="56" />
-                    <Button Content="⏩" Command="{Binding SeekForwardCommand}" ToolTip.Tip="Right" Width="36" />
-                    <Button Content="⏭" Command="{Binding NextEventCommand}" ToolTip.Tip="Shift+Right" Width="36" />
-
-                    <TextBlock Text="Speed" Classes="muted" VerticalAlignment="Center" Margin="10,0,0,0" />
-                    <ComboBox Width="72"
-                              SelectedItem="{Binding Speed}"
-                              ItemsSource="{Binding AvailableSpeeds}" />
-
-                    <CheckBox Content="Pause on events"
-                              IsChecked="{Binding PauseOnImportantEvents}"
-                              Margin="12,0,0,0"
-                              VerticalAlignment="Center" />
-                    <CheckBox Content="Trails"
-                              IsChecked="{Binding ShowTrails}"
-                              VerticalAlignment="Center" />
-                    <CheckBox Content="Utility"
-                              IsChecked="{Binding ShowUtility}"
-                              VerticalAlignment="Center" />
-                    <CheckBox Content="Shots"
-                              IsChecked="{Binding ShowShots}"
-                              VerticalAlignment="Center" />
-                    <CheckBox Content="View"
-                              IsChecked="{Binding ShowViewCones}"
-                              VerticalAlignment="Center" />
-                    <CheckBox Content="POV"
-                              IsChecked="{Binding ShowPov}"
-                              VerticalAlignment="Center" />
-
-                    <TextBlock Text="{Binding RecordingKindText}"
-                               Classes="muted"
-                               VerticalAlignment="Center"
-                               Margin="8,0,0,0" />
-
-                    <TextBlock Text="{Binding StatusMessage}"
-                               Classes="muted"
-                               VerticalAlignment="Center"
-                               Margin="16,0,0,0"
-                               TextTrimming="CharacterEllipsis" />
-                </StackPanel>
-
-                <ctrl:TimelineControl x:Name="Timeline"
-                                      Height="36"
-                                      Markers="{Binding TimelineMarkers}"
-                                      Progress="{Binding Progress}" />
-            </DockPanel>
-        </Border>
-
         <!-- Left: rounds -->
         <Border DockPanel.Dock="Left"
                 Width="160"
@@ -291,9 +227,9 @@
             </ScrollViewer>
         </Border>
 
-        <!-- Centre: tactical map + killfeed + POV -->
+        <!-- Centre: tactical map + playback + POV -->
         <Border Background="{StaticResource BgBrush}" Padding="2">
-            <Grid RowDefinitions="*,Auto">
+            <Grid RowDefinitions="*,Auto,Auto">
                 <Grid>
                     <ctrl:TacticalMapControl x:Name="Map"
                                              MapDefinition="{Binding MapDefinition}"
@@ -389,7 +325,71 @@
                     </Border>
                 </Grid>
 
+                <!-- Playback sits under the map, above POV -->
                 <Border Grid.Row="1"
+                        Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="10,6">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom"
+                                    Orientation="Horizontal"
+                                    Spacing="6"
+                                    Margin="0,6,0,0">
+                            <Button Content="⏮" Command="{Binding PrevEventCommand}" ToolTip.Tip="Shift+Left" Width="36" />
+                            <Button Content="⏪" Command="{Binding SeekBackCommand}" ToolTip.Tip="Left" Width="36" />
+                            <Button Content="{Binding PlayPauseLabel}"
+                                    Command="{Binding TogglePlayPauseCommand}"
+                                    ToolTip.Tip="Space"
+                                    Width="56" />
+                            <Button Content="⏩" Command="{Binding SeekForwardCommand}" ToolTip.Tip="Right" Width="36" />
+                            <Button Content="⏭" Command="{Binding NextEventCommand}" ToolTip.Tip="Shift+Right" Width="36" />
+
+                            <TextBlock Text="Speed" Classes="muted" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            <ComboBox Width="72"
+                                      SelectedItem="{Binding Speed}"
+                                      ItemsSource="{Binding AvailableSpeeds}" />
+
+                            <CheckBox Content="Pause on events"
+                                      IsChecked="{Binding PauseOnImportantEvents}"
+                                      Margin="12,0,0,0"
+                                      VerticalAlignment="Center" />
+                            <CheckBox Content="Trails"
+                                      IsChecked="{Binding ShowTrails}"
+                                      VerticalAlignment="Center" />
+                            <CheckBox Content="Utility"
+                                      IsChecked="{Binding ShowUtility}"
+                                      VerticalAlignment="Center" />
+                            <CheckBox Content="Shots"
+                                      IsChecked="{Binding ShowShots}"
+                                      VerticalAlignment="Center" />
+                            <CheckBox Content="View"
+                                      IsChecked="{Binding ShowViewCones}"
+                                      VerticalAlignment="Center" />
+                            <CheckBox Content="POV"
+                                      IsChecked="{Binding ShowPov}"
+                                      VerticalAlignment="Center" />
+
+                            <TextBlock Text="{Binding RecordingKindText}"
+                                       Classes="muted"
+                                       VerticalAlignment="Center"
+                                       Margin="8,0,0,0" />
+
+                            <TextBlock Text="{Binding StatusMessage}"
+                                       Classes="muted"
+                                       VerticalAlignment="Center"
+                                       Margin="16,0,0,0"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <ctrl:TimelineControl x:Name="Timeline"
+                                              Height="36"
+                                              Markers="{Binding TimelineMarkers}"
+                                              Progress="{Binding Progress}" />
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Row="2"
                         Height="280"
                         Margin="0,2,0,0"
                         BorderBrush="{StaticResource BorderBrush}"
