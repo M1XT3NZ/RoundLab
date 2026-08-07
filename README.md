@@ -1,73 +1,61 @@
 # RoundLab
 
-RoundLab is a desktop viewer for Counter-Strike 2 demos. Drop in a `.dem`, pick
-a round, and scrub through it on the map without uploading the match anywhere.
-
-The app is built for reviewing the details of a round: player movement, utility,
-kills, bomb events, economy, and the timing between them. You can follow a
-player, add notes to the timeline, and export the result when you are done.
+RoundLab is a local desktop viewer for Counter-Strike 2 demos. Open a `.dem`,
+choose a round, and scrub through it on the radar. Everything stays on your
+machine.
 
 ## Screenshots
 
 ![RoundLab match viewer showing a tactical Dust II round with player movement, utility, economy, events, and playback controls](docs/screenshots/match-viewer.png)
 
-*Review player movement, utility, economy, and key events on the tactical map.*
-
 ![RoundLab library showing an imported Counter-Strike 2 demo ready for analysis](docs/screenshots/library.png)
-
-*Keep imported demos organized locally and open any processed match for review.*
 
 ## Getting started
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
-The app runs on macOS, Windows, and Linux. From the repository root:
+Download the latest executable from the
+[Releases](https://github.com/M1XT3NZ/RoundLab/releases) page.
+
+To run from source, install the
+[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). RoundLab runs
+on macOS, Windows, and Linux.
 
 ```bash
 dotnet restore
 dotnet run --project RoundLab.Desktop
 ```
 
-To build everything without starting the app:
+Build without launching the app:
 
 ```bash
 dotnet build
 ```
 
-## How it works
+## Features
 
-Import a demo with the file picker or drag it onto the window. RoundLab parses
-the file in the background and adds it to the local library. Imports are checked
-by SHA-256 hash, so opening the same demo twice does not create a second copy.
+Import demos with the file picker or drag them onto the window. Parsing happens
+in the background, and duplicate files are ignored using their SHA-256 hash.
 
-From the match viewer you can:
+In the match viewer, you can:
 
-- move between rounds and events
+- switch between rounds and events
 - play at speeds from 0.25× to 8×
 - filter and follow players
 - inspect kills, damage, grenades, and bomb events
-- optionally try the experimental player POV
+- use the experimental player POV
 - add timestamped annotations
 - export a `.roundlab` package or a PNG of the map
 
-RoundLab does not alter the original demo.
+Original demo files are never modified.
 
 ## Player POV (work in progress)
 
-POV is an experimental extra and is not needed for the main review workflow.
-The tactical map contains the useful round information and is the view to use
-for normal analysis. POV is still under development, so expect incomplete and
-inaccurate geometry.
+POV is experimental. It reconstructs a rough scene from player positions, view
+angles, and the radar image; it does not render the actual game geometry. The
+tactical map is still the reliable view for analysis, especially for sight
+lines and vertical spaces.
 
-The current view is a reconstruction made from demo positions, view angles, and
-the calibrated radar image. It can give a rough sense of player orientation,
-but it is not the map rendered by the game and should not be relied on for exact
-sight lines.
-
-`PovWorldMesh` turns the radar into a lightweight scene. The radar becomes the
-floor, while alpha boundaries and strong image edges are sampled into simple
-wall geometry. When radar pixels are unavailable, the renderer uses a plain map
-perimeter instead. This keeps playback fast and portable, with the trade-off
-that fine map geometry will not be exact.
+`PovWorldMesh` uses the radar as a floor and samples image boundaries into simple
+walls. If radar pixels are unavailable, it falls back to a plain map perimeter.
 
 ## Controls
 
@@ -83,12 +71,11 @@ that fine map geometry will not be exact.
 
 ## Maps
 
-RoundLab includes radar images, map icons, and overview calibration data for the
-competitive map pool. Maps with stacked play areas—Nuke, Vertigo, and Train—also
-include their lower radar.
+RoundLab includes radar images, icons, and calibration data for the competitive
+map pool. Nuke, Vertigo, and Train also include their lower radar.
 
-You can add another radar from the **Calibration** page. Calibration maps image
-coordinates to world coordinates so that player positions line up correctly.
+Add other maps from the **Calibration** page by matching radar pixels to world
+coordinates.
 
 The bundled map files come from
 [MurkyYT/cs2-map-icons](https://github.com/MurkyYT/cs2-map-icons). The game assets
@@ -96,12 +83,12 @@ belong to Valve Corporation.
 
 ## Local files
 
-Processed matches and settings live in the platform's local application-data
-directory, inside a `RoundLab` folder. This includes the SQLite library,
-processed match JSON, compressed position data, map definitions, and logs.
+RoundLab stores its SQLite library, processed matches, map definitions, settings,
+and logs in the local application-data directory for the current platform under
+`RoundLab`.
 
-Demo files are not committed to this repository. For the optional parser
-integration test, put a demo at:
+The parser integration test needs a demo that is not included in the repository.
+Place it at:
 
 ```text
 RoundLab.Tests/TestData/sample.dem
@@ -113,8 +100,7 @@ RoundLab.Tests/TestData/sample.dem
 dotnet test
 ```
 
-Most tests run with included fixtures. The parser integration test only runs
-when `sample.dem` is present.
+The parser integration test is skipped when `sample.dem` is not present.
 
 ## Repository layout
 
