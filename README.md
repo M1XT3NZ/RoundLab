@@ -7,6 +7,16 @@ The app is built for reviewing the details of a round: player movement, utility,
 kills, bomb events, economy, and the timing between them. You can follow a
 player, add notes to the timeline, and export the result when you are done.
 
+## Screenshots
+
+![RoundLab match viewer showing a tactical Dust II round with player movement, utility, economy, events, and playback controls](docs/screenshots/match-viewer.png)
+
+*Review player movement, utility, economy, and key events on the tactical map.*
+
+![RoundLab library showing an imported Counter-Strike 2 demo ready for analysis](docs/screenshots/library.png)
+
+*Keep imported demos organized locally and open any processed match for review.*
+
 ## Getting started
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
