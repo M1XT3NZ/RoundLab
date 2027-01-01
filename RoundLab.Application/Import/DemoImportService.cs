@@ -62,13 +62,21 @@ public sealed class DemoImportService
             return ImportResult.Cancelled();
         }
 
-        var existing = await _matches.GetByHashAsync(hash, cancellationToken);
-        if (existing is { Status: ParseStatus.Completed, ProcessedDataPath: not null }
-            && File.Exists(existing.ProcessedDataPath)
-            && await _processedStore.ValidateAsync(existing.ProcessedDataPath, cancellationToken))
+        MatchInfo? existing;
+        try
         {
-            _logger.LogInformation("Reusing previously imported match {MatchId} for hash {Hash}", existing.Id, hash);
-            return ImportResult.Duplicate(existing);
+            existing = await _matches.GetByHashAsync(hash, cancellationToken);
+            if (existing is { Status: ParseStatus.Completed, ProcessedDataPath: not null }
+                && File.Exists(existing.ProcessedDataPath)
+                && await _processedStore.ValidateAsync(existing.ProcessedDataPath, cancellationToken))
+            {
+                _logger.LogInformation("Reusing previously imported match {MatchId} for hash {Hash}", existing.Id, hash);
+                return ImportResult.Duplicate(existing);
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            return ImportResult.Cancelled();
         }
 
         var matchId = existing?.Id ?? Guid.NewGuid();

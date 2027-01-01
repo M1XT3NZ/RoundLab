@@ -42,6 +42,10 @@ public sealed class ProcessedMatchStore : IProcessedMatchStore
             var data = await LoadAsync(path, cancellationToken);
             return data.SchemaVersion > 0 && data.Rounds.Count >= 0 && !string.IsNullOrWhiteSpace(data.MapName);
         }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
         catch
         {
             return false;

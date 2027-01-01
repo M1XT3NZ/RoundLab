@@ -130,6 +130,24 @@ public class CorruptedCacheTests
     }
 
     [Fact]
+    public async Task Validate_propagates_cancellation()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"cancelled-cache-{Guid.NewGuid():N}.json");
+        await File.WriteAllTextAsync(path, "{}");
+        try
+        {
+            using var cts = new CancellationTokenSource();
+            cts.Cancel();
+            var store = new ProcessedMatchStore();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => store.ValidateAsync(path, cts.Token));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
     public async Task Load_rejects_future_schema()
     {
         var path = Path.Combine(Path.GetTempPath(), $"schema-{Guid.NewGuid():N}.json");
