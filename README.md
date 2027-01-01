@@ -49,13 +49,18 @@ Original demo files are never modified.
 
 ## Player POV (work in progress)
 
-POV is experimental. It reconstructs a rough scene from player positions, view
-angles, and the radar image; it does not render the actual game geometry. The
-tactical map is still the reliable view for analysis, especially for sight
-lines and vertical spaces.
+To view a map mesh from the selected player's eye position, export your own
+CS2 map geometry as **binary STL**. Bake object transforms into the mesh and
+keep the original world origin, Z-up axes and Source units. Use the demo map
+ID as the filename, for example `de_nuke.stl`. Place it in
+`RoundLab/maps/geometry/` under your local application-data directory
+(on Windows, `%LOCALAPPDATA%/RoundLab/maps/geometry/`), then reopen the match
+and select player POV.
 
-`PovWorldMesh` uses the radar as a floor and samples image boundaries into simple
-walls. If radar pixels are unavailable, it falls back to a plain map perimeter.
+The OpenGL renderer draws the mesh with plain shaded surfaces and uses the
+demo camera angles. Meshes can contain up to one million triangles. The viewer
+uses the radar-based POV when geometry is missing or OpenGL initialization fails.
+Direct VPK loading and game materials are currently unsupported.
 
 ## Controls
 

@@ -38,6 +38,41 @@ public sealed class PovPanel : Panel
 
     private readonly PovViewControl _view;
 
+    private PovGlControl? _geometryView;
+    private MapDefinition? _loadedMap;
+
+    private async void LoadGeometry(MapDefinition? map)
+    {
+        _loadedMap = map;
+        if (_geometryView is { } previous) Children.Remove(previous);
+        _geometryView = null;
+        _view.IsVisible = true;
+        if (map is null || Path.GetFileName(map.Id) != map.Id) return;
+        var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "RoundLab", "maps", "geometry", map.Id + ".stl");
+        if (!File.Exists(path)) return;
+        try
+        {
+            var mesh = await Task.Run(() => MapGeometry.Load(path));
+            if (_loadedMap != map || _geometryView != null) return;
+            var control = new PovGlControl { Geometry = mesh };
+            control.GlFailed += (_, _) =>
+            {
+                if (_geometryView != control) return;
+                _view.IsVisible = true;
+                control.IsVisible = false;
+            };
+            _geometryView = control;
+            PushBindings();
+            Children.Add(control);
+            _view.IsVisible = false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+    }
+
     static PovPanel()
     {
         CameraPlayerProperty.Changed.AddClassHandler<PovPanel>((p, _) => p.PushBindings());
@@ -104,6 +139,13 @@ public sealed class PovPanel : Panel
 
     private void PushBindings()
     {
+        if (_loadedMap != MapDefinition) LoadGeometry(MapDefinition);
+        if (_geometryView is { } gl)
+        {
+            gl.CameraPlayer = CameraPlayer;
+            gl.Players = Players;
+            gl.BombPosition = BombPosition;
+        }
         _view.CameraPlayer = CameraPlayer;
         _view.Players = Players;
         _view.BombPosition = BombPosition;

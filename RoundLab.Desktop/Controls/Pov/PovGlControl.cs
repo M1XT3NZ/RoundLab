@@ -34,6 +34,7 @@ public sealed class PovGlControl : OpenGlControlBase
         AvaloniaProperty.Register<PovGlControl, Bitmap?>(nameof(MapImage));
 
     public event EventHandler? GlReady;
+    internal PovMesh? Geometry { get; init; }
     public event EventHandler? GlFailed;
 
     private readonly object _sceneLock = new();
@@ -252,7 +253,7 @@ public sealed class PovGlControl : OpenGlControlBase
         // World floor + walls in map XY, lifted to camera feet Z.
         if (_world is not null)
         {
-            var worldModel = Matrix4x4.CreateTranslation(0, 0, cam.Position.Z);
+            var worldModel = Geometry != null ? Matrix4x4.Identity : Matrix4x4.CreateTranslation(0, 0, cam.Position.Z);
             DrawMesh(gl, _world, worldModel, viewProj, useTex: _mapTexValid);
         }
         else if (_fallbackGround is not null)
@@ -289,6 +290,11 @@ public sealed class PovGlControl : OpenGlControlBase
             return;
         _worldDirty = false;
         DeleteMesh(gl, ref _world);
+        if (Geometry is { } mesh)
+        {
+            _world = UploadMesh(gl, mesh);
+            return;
+        }
         if (map is null || map.ImageWidth <= 0 || map.Scale <= 0)
             return;
         _world = UploadMesh(gl, PovWorldMesh.CreateMapWorld(map));
