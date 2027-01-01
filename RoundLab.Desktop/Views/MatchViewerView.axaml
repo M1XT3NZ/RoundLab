@@ -399,7 +399,7 @@
                                   Players="{Binding PovScenePlayers}"
                                   BombPosition="{Binding BombPosition}"
                                   MapDefinition="{Binding MapDefinition}"
-                                  MapImage="{Binding MapImage}"
+                                  MapImage="{Binding PovMapImage}"
                                   Title="{Binding PovTitle}"
                                   Subtitle="{Binding PovSubtitle}" />
                 </Border>

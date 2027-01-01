@@ -130,6 +130,35 @@ public partial class MatchViewerViewModel : ViewModelBase, IDisposable
     [ObservableProperty] private bool _hasMatch;
     [ObservableProperty] private MapDefinition? _mapDefinition;
     [ObservableProperty] private Bitmap? _mapImage;
+    private readonly Dictionary<string, Bitmap> _floorImages = new();
+
+    public Bitmap? PovMapImage
+    {
+        get
+        {
+            if (PovCameraPlayer is { } camera && MapDefinition is { } map)
+            {
+                foreach (var floor in map.Floors)
+                    if (camera.Position.Z >= floor.MinZ && camera.Position.Z < floor.MaxZ
+                        && floor.ImageFileName is { } name && _floorImages.TryGetValue(name, out var image))
+                        return image;
+            }
+
+            return MapImage;
+        }
+    }
+
+    partial void OnPovCameraPlayerChanged(InterpolatedPlayerState? value) =>
+        OnPropertyChanged(nameof(PovMapImage));
+
+    partial void OnMapImageChanged(Bitmap? value) => OnPropertyChanged(nameof(PovMapImage));
+
+    private void ClearFloorImages()
+    {
+        foreach (var image in _floorImages.Values)
+            image.Dispose();
+        _floorImages.Clear();
+    }
     [ObservableProperty] private IMapCoordinateTransformer? _transformer;
     [ObservableProperty] private Vector3? _bombPosition;
     [ObservableProperty] private int? _bombCarrierPlayerId;
@@ -306,6 +335,7 @@ public partial class MatchViewerViewModel : ViewModelBase, IDisposable
 
     private async Task LoadMapAsync(string mapName)
     {
+        ClearFloorImages();
         MapImage?.Dispose();
         MapImage = null;
         Transformer = null;
@@ -325,6 +355,26 @@ public partial class MatchViewerViewModel : ViewModelBase, IDisposable
 
         MapDefinition = def;
         Transformer = new MapCoordinateTransformer(def);
+
+        foreach (var floor in def.Floors)
+        {
+            if (floor.ImageFileName is not { Length: > 0 } name || name == def.ImageFileName
+                || _floorImages.ContainsKey(name))
+                continue;
+
+            var path = _mapProvider.ResolveImagePath(new MapDefinition { ImageFileName = name });
+            if (File.Exists(path))
+            {
+                try
+                {
+                    _floorImages[name] = new Bitmap(path);
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Could not load radar {name}: {ex.Message}");
+                }
+            }
+        }
 
         var imagePath = _mapProvider.ResolveImagePath(def);
         var candidates = new[]
@@ -957,6 +1007,7 @@ public partial class MatchViewerViewModel : ViewModelBase, IDisposable
         _timer.Tick -= OnTimerTick;
         _playback.StateChanged -= OnPlaybackStateChanged;
         _playback.ImportantEventReached -= OnImportantEvent;
+        ClearFloorImages();
         MapImage?.Dispose();
     }
 }
