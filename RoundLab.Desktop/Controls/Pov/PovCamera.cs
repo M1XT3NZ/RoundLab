@@ -96,15 +96,12 @@ public static class PovCamera
         return Matrix4x4.CreateLookAt(b.Eye, b.Eye + b.Forward, b.Up);
     }
 
-    public static Matrix4x4 CreateProjection(float aspect, bool flipY = false)
+    public static Matrix4x4 CreateProjection(float aspect)
     {
         aspect = Math.Clamp(aspect, 0.2f, 5f);
         var halfHFov = HorizontalFovDegrees * (MathF.PI / 360f);
         var fovY = 2f * MathF.Atan(MathF.Tan(halfHFov) / aspect);
-        var proj = Matrix4x4.CreatePerspectiveFieldOfView(fovY, aspect, NearPlane, 4000f);
-        if (flipY)
-            proj = Matrix4x4.CreateScale(1f, -1f, 1f) * proj;
-        return proj;
+        return Matrix4x4.CreatePerspectiveFieldOfView(fovY, aspect, NearPlane, 4000f);
     }
 
     public static Matrix4x4 ForGlUniform(Matrix4x4 m) => m;

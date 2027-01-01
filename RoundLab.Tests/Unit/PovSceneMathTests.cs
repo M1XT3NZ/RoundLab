@@ -68,6 +68,16 @@ public class PovSceneMathTests
     }
 
     [Fact]
+    public void Gl_camera_projects_standing_player_upright()
+    {
+        var view = PovCamera.CreateView(new DomainV3(0, 0, 0), 0, 0);
+        var projection = PovCamera.CreateProjection(16f / 9);
+        var feet = PovCamera.ProjectToNdc(new(400, 0, 0), view, projection);
+        var head = PovCamera.ProjectToNdc(new(400, 0, 72), view, projection);
+        Assert.True(feet.Y < 0 && head.Y > 0);
+    }
+
+    [Fact]
     public void Gl_uniform_matrix_matches_numerics_mvp()
     {
         // Sanity: helper is identity (upload path relies on memory-layout transpose).

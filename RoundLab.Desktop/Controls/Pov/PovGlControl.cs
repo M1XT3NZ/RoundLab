@@ -239,8 +239,7 @@ public sealed class PovGlControl : OpenGlControlBase
 
         var view = PovCamera.CreateView(cam.Position, cam.View.Pitch, cam.View.Yaw);
         var proj = PovCamera.CreateProjection(
-            (float)(Bounds.Width / Math.Max(Bounds.Height, 1)),
-            flipY: true);
+            (float)(Bounds.Width / Math.Max(Bounds.Height, 1)));
         var viewProj = view * proj;
 
         gl.UseProgram(_program);
