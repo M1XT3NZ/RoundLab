@@ -4,7 +4,7 @@ internal static class PovShaders
 {
     public const string VertexEs = """
         #version 300 es
-        precision mediump float;
+        precision highp float;
         layout(location = 0) in vec3 aPos;
         layout(location = 1) in vec3 aNormal;
         layout(location = 2) in vec3 aColor;
@@ -24,7 +24,7 @@ internal static class PovShaders
 
     public const string FragmentEs = """
         #version 300 es
-        precision mediump float;
+        precision highp float;
         in vec3 vNormal;
         in vec3 vColor;
         in vec2 vUv;
@@ -35,13 +35,14 @@ internal static class PovShaders
         void main() {
             vec3 n = normalize(vNormal);
             float ndl = max(dot(n, normalize(uLightDir)), 0.0);
-            float light = 0.35 + 0.65 * ndl;
+            float light = 0.44 + 0.40 * ndl + 0.16 * (0.5 + 0.5 * n.z);
             vec3 base = vColor;
             if (uUseTex > 0.5) {
                 vec4 tex = texture(uTex, vUv);
                 base = mix(vColor, tex.rgb, 0.92);
             }
-            FragColor = vec4(base * light, 1.0);
+            float haze = 1.0 - exp(-0.00024 / gl_FragCoord.w);
+            FragColor = vec4(mix(base * light, vec3(0.61, 0.70, 0.77), haze), 1.0);
         }
         """;
 
@@ -76,13 +77,14 @@ internal static class PovShaders
         void main() {
             vec3 n = normalize(vNormal);
             float ndl = max(dot(n, normalize(uLightDir)), 0.0);
-            float light = 0.35 + 0.65 * ndl;
+            float light = 0.44 + 0.40 * ndl + 0.16 * (0.5 + 0.5 * n.z);
             vec3 base = vColor;
             if (uUseTex > 0.5) {
                 vec4 tex = texture(uTex, vUv);
                 base = mix(vColor, tex.rgb, 0.92);
             }
-            FragColor = vec4(base * light, 1.0);
+            float haze = 1.0 - exp(-0.00024 / gl_FragCoord.w);
+            FragColor = vec4(mix(base * light, vec3(0.61, 0.70, 0.77), haze), 1.0);
         }
         """;
 }

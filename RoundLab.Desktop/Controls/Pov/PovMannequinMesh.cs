@@ -44,13 +44,20 @@ public static class PovMannequinMesh
         var color = !alive ? DeadColor : terrorist ? TColor : CtColor;
         var b = new MeshBuilder();
 
-        // Feet at origin, Z-up. Standing height ~72.
-        AddBox(b, new Vector3(0, 0, 48), new Vector3(14, 10, 24), color);          // torso
-        AddBox(b, new Vector3(0, 0, 66), new Vector3(10, 10, 12), color * 1.08f);  // head
-        AddBox(b, new Vector3(-5, 0, 18), new Vector3(5, 6, 36), color * 0.92f);  // left leg
-        AddBox(b, new Vector3(5, 0, 18), new Vector3(5, 6, 36), color * 0.92f);   // right leg
-        AddBox(b, new Vector3(-11, 0, 48), new Vector3(6, 6, 22), color * 0.95f); // left arm
-        AddBox(b, new Vector3(11, 0, 48), new Vector3(6, 6, 22), color * 0.95f);  // right arm
+        var fabric = color * 0.64f;
+        var gear = color * 0.36f;
+        AddEllipsoid(b, new(0, 0, 47), new(7, 10, 15), color);
+        AddEllipsoid(b, new(-6, 0, 48), new(4, 8, 10), gear);
+        AddEllipsoid(b, new(1, 0, 65), new(5, 5, 7), fabric);
+        AddEllipsoid(b, new(0, 0, 69), new(6, 6, 4), gear);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            AddEllipsoid(b, new(0, side * 5, 26), new(5, 4, 11), fabric);
+            AddEllipsoid(b, new(side * 2, side * 5, 12), new(4, 3.5f, 10), fabric);
+            AddEllipsoid(b, new(2 + side * 2, side * 5, 3), new(6, 4, 3), gear);
+            AddEllipsoid(b, new(2, side * 10, 49), new(4, 4, 8), color);
+            AddEllipsoid(b, new(8, side * 9, 44), new(8, 3, 3), fabric);
+        }
 
         return b.Build();
     }
@@ -75,6 +82,28 @@ public static class PovMannequinMesh
             AddBox(b, new Vector3(0, y, 0.2f), new Vector3(halfExtent * 2, 3f, 0.4f), GridColor);
 
         return b.Build();
+    }
+
+    private static void AddEllipsoid(MeshBuilder builder, Vector3 center, Vector3 radius, Vector3 color)
+    {
+        const int slices = 12, rings = 8;
+        uint start = 0;
+        for (int ring = 0; ring <= rings; ring++)
+        {
+            float latitude = MathF.PI * (ring / (float)rings - 0.5f);
+            for (int slice = 0; slice < slices; slice++)
+            {
+                float longitude = MathF.Tau * slice / slices;
+                var unit = new Vector3(MathF.Cos(latitude) * MathF.Cos(longitude),
+                    MathF.Cos(latitude) * MathF.Sin(longitude), MathF.Sin(latitude));
+                var index = builder.AddVertex(center + unit * radius, Vector3.Normalize(unit / radius), color);
+                if (ring == 0 && slice == 0) start = index;
+                if (ring == 0) continue;
+                var next = start + (uint)(ring * slices + (slice + 1) % slices);
+                if (ring < rings) builder.AddTriangle(index - slices, next, index);
+                if (ring > 1) builder.AddTriangle(index - slices, next - slices, next);
+            }
+        }
     }
 
     private static void AddBox(MeshBuilder b, Vector3 center, Vector3 size, Vector3 color)

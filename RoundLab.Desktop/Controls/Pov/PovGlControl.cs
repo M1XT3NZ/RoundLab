@@ -230,7 +230,7 @@ public sealed class PovGlControl : OpenGlControlBase
         gl.Enable(EnableCap.DepthTest);
         gl.DepthFunc(DepthFunction.Less);
         gl.Disable(EnableCap.CullFace);
-        gl.ClearColor(0.12f, 0.14f, 0.17f, 1f);
+        gl.ClearColor(0.61f, 0.70f, 0.77f, 1f);
         gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
         var cam = scene.Camera;

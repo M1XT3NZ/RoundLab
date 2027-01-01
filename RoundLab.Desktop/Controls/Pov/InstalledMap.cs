@@ -53,16 +53,23 @@ internal static class InstalledMap
                 indices.Add((uint)indices.Count);
                 vertices.AddRange([v.X, v.Y, v.Z, n.X, n.Y, n.Z, 0.66f, 0.62f, 0.56f, 0, 0]);
             }
+            var hiddenGroups = physics.CollisionAttributes.Select(attribute =>
+                attribute.ContainsKey("m_InteractAsStrings") &&
+                attribute["m_InteractAsStrings"].Any(tag => tag.Value.ToString() is
+                    "sky" or "playerclip" or "npcclip" or "csgo_grenadeclip")).ToArray();
+
             foreach (var part in physics.Parts)
             {
                 foreach (var item in part.Shape.Meshes)
                 {
+                    if (hiddenGroups[item.CollisionAttributeIndex]) continue;
                     var points = item.Shape.GetVertices();
                     foreach (var t in item.Shape.GetTriangles())
                         Triangle(points[t.X], points[t.Y], points[t.Z]);
                 }
                 foreach (var item in part.Shape.Hulls)
                 {
+                    if (hiddenGroups[item.CollisionAttributeIndex]) continue;
                     var hull = item.Shape;
                     var points = hull.GetVertexPositions();
                     var edges = hull.GetEdges();
