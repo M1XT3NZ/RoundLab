@@ -49,18 +49,15 @@ Original demo files are never modified.
 
 ## Player POV (work in progress)
 
-To view a map mesh from the selected player's eye position, export your own
-CS2 map geometry as **binary STL**. Bake object transforms into the mesh and
-keep the original world origin, Z-up axes and Source units. Use the demo map
-ID as the filename, for example `de_nuke.stl`. Place it in
-`RoundLab/maps/geometry/` under your local application-data directory
-(on Windows, `%LOCALAPPDATA%/RoundLab/maps/geometry/`), then reopen the match
-and select player POV.
+Open a demo and select player POV. RoundLab looks for the matching map in your
+Steam CS2 installation, including additional Steam libraries, and loads its
+world collision geometry in the background. The camera follows the recorded
+player through a shaded 3D map. The scene uses the currently installed map
+revision and omits game materials and decorative models.
 
-The OpenGL renderer draws the mesh with plain shaded surfaces and uses the
-demo camera angles. Meshes can contain up to one million triangles. The viewer
-uses the radar-based POV when geometry is missing or OpenGL initialization fails.
-Direct VPK loading and game materials are currently unsupported.
+If the installed map is unavailable, RoundLab can also use a binary STL in
+`RoundLab/maps/geometry/<map-id>.stl` under the local application-data
+directory. The radar POV is available when geometry or OpenGL is unavailable.
 
 ## Controls
 

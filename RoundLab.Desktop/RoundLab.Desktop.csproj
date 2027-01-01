@@ -34,5 +34,6 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="Silk.NET.OpenGL" />
+    <PackageReference Include="ValveResourceFormat" />
   </ItemGroup>
 </Project>

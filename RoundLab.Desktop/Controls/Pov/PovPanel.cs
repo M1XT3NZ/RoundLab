@@ -50,10 +50,12 @@ public sealed class PovPanel : Panel
         if (map is null || Path.GetFileName(map.Id) != map.Id) return;
         var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "RoundLab", "maps", "geometry", map.Id + ".stl");
-        if (!File.Exists(path)) return;
+
         try
         {
-            var mesh = await Task.Run(() => MapGeometry.Load(path));
+            var mesh = await Task.Run(() => InstalledMap.Load(map.Id == "fallback" ? map.DisplayName : map.Id)
+                ?? (File.Exists(path) ? MapGeometry.Load(path) : null));
+            if (mesh is null) return;
             if (_loadedMap != map || _geometryView != null) return;
             var control = new PovGlControl { Geometry = mesh };
             control.GlFailed += (_, _) =>
@@ -67,7 +69,7 @@ public sealed class PovPanel : Panel
             Children.Add(control);
             _view.IsVisible = false;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine(ex);
         }
